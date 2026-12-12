@@ -1,0 +1,827 @@
+/*
+ * 编辑器自己的样式：只剩画布、节点卡片、节点卡片库与剧本行这些 Tailwind 类写起来太啰嗦的部分。
+ * 颜色一律用 @studio/ui 主题里的变量（--card、--border、--primary 等），深浅色跟着主题走。
+ * 其余界面都用 @studio/ui 的组件和 Tailwind 类。
+ */
+
+/* 节点种类的颜色：卡片顶边、卡片库左边、出口圆点 */
+.group-story {
+  --kind: oklch(0.62 0.15 252);
+}
+.group-logic {
+  --kind: oklch(0.72 0.15 70);
+}
+.group-flow {
+  --kind: oklch(0.64 0.12 185);
+}
+.group-unknown {
+  --kind: var(--destructive);
+}
+
+/* ---------- 剧情图树里的节点 ---------- */
+.tree-node-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--kind);
+}
+
+/* ---------- 节点卡片库 ---------- */
+.library-item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--kind);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  font-size: 13px;
+  cursor: grab;
+  transition: background-color 0.15s;
+}
+.library-item:hover {
+  background: var(--muted);
+}
+.library-item:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+/* ---------- 画布 ---------- */
+.canvas .react-flow {
+  --xy-background-color: var(--muted);
+  --xy-minimap-background-color: var(--background);
+  --xy-controls-button-background-color: var(--background);
+  --xy-controls-button-background-color-hover: var(--muted);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+}
+.dark .canvas .react-flow {
+  --xy-background-color: color-mix(in oklch, var(--background) 92%, black);
+}
+.canvas .react-flow__edge-path {
+  stroke: color-mix(in oklch, var(--muted-foreground) 75%, transparent);
+  stroke-width: 2;
+}
+.canvas .react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.canvas .react-flow__arrowhead polyline {
+  stroke: color-mix(in oklch, var(--muted-foreground) 75%, transparent);
+  fill: color-mix(in oklch, var(--muted-foreground) 75%, transparent);
+}
+
+/* ---------- 节点卡片 ---------- */
+.node-card,
+.section-card,
+.section-outside,
+.react-flow__node.chapter-node {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-weight: 400;
+}
+.node-card {
+  position: relative;
+  width: 320px;
+  min-height: 40px;
+  padding-top: 10px;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--kind);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+}
+.node-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 35%, transparent);
+}
+.node-card.has-error {
+  border-color: var(--destructive);
+}
+/* 类型名和节点名放在卡片上方（参考 canvas-v2） */
+.node-head {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 8px);
+  left: 2px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  line-height: 18px;
+}
+.node-type {
+  color: var(--kind);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.node-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+  font-weight: 500;
+}
+.node-title-id {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+.node-chip {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  border-radius: 999px;
+  padding: 0 6px;
+}
+.node-start {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.node-error {
+  background: color-mix(in oklch, var(--destructive) 15%, transparent);
+  color: var(--destructive);
+}
+.node-warn {
+  background: oklch(0.77 0.16 70 / 18%);
+  color: oklch(0.55 0.13 60);
+}
+.dark .node-warn {
+  color: oklch(0.82 0.14 80);
+}
+.node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px 8px;
+}
+.node-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.node-note {
+  margin: 0 12px 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-radius: var(--radius-sm);
+}
+.node-ports {
+  border-top: 1px solid var(--border);
+}
+.node-port {
+  position: relative;
+  padding: 5px 20px 5px 12px;
+  min-height: 30px;
+  font-size: 11px;
+  text-align: end;
+}
+.node-port > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.node-port + .node-port {
+  border-top: 1px dashed var(--border);
+}
+.node-card .react-flow__handle {
+  width: 16px;
+  height: 16px;
+  background: var(--kind);
+  border: 2.5px solid var(--card);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--kind) 45%, transparent),
+    0 1px 4px rgb(0 0 0 / 24%);
+  transition:
+    scale 0.12s,
+    box-shadow 0.12s,
+    background-color 0.12s;
+}
+.node-card .react-flow__handle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+}
+.node-card .react-flow__handle.handle-in {
+  background: var(--card);
+  border: 3px solid var(--kind);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--kind) 35%, transparent),
+    0 1px 4px rgb(0 0 0 / 20%);
+}
+.node-card .react-flow__handle:hover,
+.node-card .react-flow__handle.connectingfrom,
+.node-card .react-flow__handle.connectingto {
+  scale: 1.25;
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--kind) 40%, transparent),
+    0 2px 6px rgb(0 0 0 / 28%);
+}
+.node-card .react-flow__handle.handle-in:hover,
+.node-card .react-flow__handle.handle-in.connectingto {
+  background: var(--kind);
+  border-color: var(--card);
+}
+
+/* ---------- 剧本式输入 ---------- */
+.script {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+}
+.script-row {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 2px;
+  border-radius: var(--radius-md);
+}
+.script-row.current {
+  background: color-mix(in oklch, var(--primary) 7%, transparent);
+}
+.script-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 2px;
+}
+.script-item.dragging {
+  opacity: 0.4;
+}
+.script-item.drop-before::before,
+.script-item.drop-after::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--ring);
+  pointer-events: none;
+}
+.script-item.drop-before::before {
+  top: -1px;
+}
+.script-item.drop-after::after {
+  bottom: -1px;
+}
+.step-drag-handle {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.step-drag-handle:hover,
+.step-drag-handle:focus-visible {
+  color: var(--foreground);
+  background: var(--muted);
+}
+.step-drag-handle:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.step-drag-handle:active {
+  cursor: grabbing;
+}
+.step-drag-handle:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.script-row .speaker {
+  width: 64px;
+  padding-inline: 6px;
+  flex: none;
+  text-align: end;
+  font-weight: 600;
+}
+.script-row .speaker:placeholder-shown {
+  font-weight: normal;
+}
+.script-row .line-text {
+  flex: 1;
+  resize: none;
+  min-height: 32px;
+  padding-block: 5px;
+}
+.script-row {
+  flex-wrap: wrap;
+}
+.portrait-row {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 70px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.portrait-row.summary {
+  cursor: text;
+  margin-top: -2px;
+}
+.portrait-row label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+.portrait-row label > span {
+  flex: none;
+}
+.portrait-thumb {
+  width: 28px;
+  height: 36px;
+  flex: none;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+}
+.script-row .voice {
+  width: 92px;
+  flex: none;
+}
+.script-row .voice input {
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.step-kind {
+  width: 64px;
+  flex: none;
+  text-align: end;
+  padding-top: 5px;
+}
+.step-control {
+  flex: 1;
+  min-width: 0;
+}
+.step-tools {
+  display: flex;
+  gap: 0;
+  opacity: 0.35;
+  padding-top: 4px;
+}
+.step-tools [data-slot='button'] {
+  width: 20px;
+}
+.script-row:hover .step-tools,
+.script-row.current .step-tools {
+  opacity: 1;
+}
+.script-insert {
+  margin-top: 6px;
+  padding: 10px 2px 2px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- 章节地图（总览） ---------- */
+.react-flow__node.chapter-node {
+  width: 240px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-top: 4px solid oklch(0.64 0.12 185);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.react-flow__node.chapter-node:hover {
+  border-color: var(--primary);
+}
+.react-flow__node.chapter-node-missing {
+  border-style: dashed;
+  border-top-color: var(--destructive);
+  color: var(--destructive);
+  cursor: default;
+}
+.chapter-edge-missing .react-flow__edge-path {
+  stroke: var(--destructive);
+  stroke-dasharray: 4 3;
+}
+.react-flow__node.chapter-node .react-flow__handle {
+  opacity: 0;
+}
+
+/* 句子式条件 */
+.sentence-cond {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sentence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.sentence-row > [data-slot='select-trigger'] {
+  flex: 1;
+  min-width: 7rem;
+}
+.sentence-row.raw {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+.sentence-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 28px 8px 8px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border);
+}
+.sentence-read {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+/* 事件触发：方式选择与说明 */
+.pool-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+.mode-chip {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.mode-chip:hover {
+  color: var(--foreground);
+}
+.mode-chip.on {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* 试玩页的模拟客户端窗口 */
+.client-resize {
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--color-muted-foreground) 50%,
+    var(--color-muted-foreground) 60%,
+    transparent 60%,
+    transparent 70%,
+    var(--color-muted-foreground) 70%,
+    var(--color-muted-foreground) 80%,
+    transparent 80%
+  );
+  opacity: 0.7;
+}
+.client-next {
+  animation: client-next 1s ease-in-out infinite;
+}
+@keyframes client-next {
+  50% {
+    transform: translateY(0.2em);
+    opacity: 0.5;
+  }
+}
+.client-choices {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.15) 70%, transparent);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+
+/* 画布节点上的缩略图 */
+.node-thumbs {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 8px;
+  overflow: hidden;
+}
+.node-thumb {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--muted);
+}
+.node-thumb img,
+.node-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.node-thumb-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.node-thumb-empty.placeholder {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+.node-thumb-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 10px;
+  opacity: 0.85;
+}
+.node-thumb-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 9px;
+  color: white;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+.chapter-node-selected {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 章画布：小节卡片 ---------- */
+.section-card {
+  position: relative;
+  width: 270px;
+  padding-top: 8px;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+  cursor: pointer;
+}
+.section-card:hover {
+  border-color: color-mix(in oklch, var(--primary) 60%, var(--border));
+}
+.section-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 35%, transparent);
+}
+/* 第几节和名字放在卡片上方（和画布节点一致） */
+.section-head {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 8px);
+  left: 2px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+}
+.section-place {
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.section-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0 14px 8px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.section-chip {
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--primary) 15%, transparent);
+  color: var(--primary);
+}
+.section-chip-warn {
+  background: color-mix(in oklch, oklch(0.72 0.15 70) 20%, transparent);
+  color: oklch(0.6 0.15 70);
+}
+.section-lines {
+  padding: 6px 14px 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.section-outside {
+  width: 240px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--card) 70%, transparent);
+  color: var(--card-foreground);
+}
+.section-edge-outside .react-flow__edge-path {
+  stroke-dasharray: 4 3;
+}
+
+/* 章节地图里的章框 */
+.react-flow__node-frame {
+  pointer-events: none;
+}
+.chapter-frame {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid color-mix(in oklch, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklch, var(--primary) 5%, transparent);
+}
+.chapter-frame-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 12px 16px;
+  font-size: 15px;
+  pointer-events: all;
+}
+
+/* 事件工程的章节地图：列标题、日程活动、兜底，以及看过后 / 开关 / 活动后续的虚线 */
+.react-flow__node-daylabel {
+  pointer-events: none;
+}
+.map-day-label {
+  width: 240px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.react-flow__node.chapter-node-activity {
+  border-top-color: oklch(0.7 0.13 75);
+  border-style: dashed;
+}
+.react-flow__node.chapter-node-fallback {
+  border-top-color: var(--border);
+  opacity: 0.85;
+}
+.chapter-edge-seen .react-flow__edge-path,
+.chapter-edge-flag .react-flow__edge-path,
+.chapter-edge-follow .react-flow__edge-path {
+  stroke-dasharray: 6 4;
+}
+.chapter-edge-seen .react-flow__edge-path {
+  stroke: color-mix(in oklch, var(--primary) 70%, transparent);
+}
+.chapter-edge-flag .react-flow__edge-path {
+  stroke: oklch(0.7 0.13 75);
+}
+.chapter-edge-follow .react-flow__edge-path {
+  stroke: oklch(0.64 0.12 185);
+}
+.chapter-edge-seen .react-flow__edge-text,
+.chapter-edge-flag .react-flow__edge-text,
+.chapter-edge-follow .react-flow__edge-text {
+  font-size: 11px;
+}
+
+/* 日历看板（总览） */
+.board-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.board-table th,
+.board-table td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.board-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 8px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: start;
+}
+.board-table .board-slot,
+.board-table .board-corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  padding: 6px 10px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: start;
+}
+.board-table thead .board-corner {
+  z-index: 3;
+}
+.board-table td {
+  width: 148px;
+  min-width: 148px;
+  max-width: 148px;
+  height: 1px;
+  padding: 6px;
+}
+.board-chip {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px;
+  border: 1px dashed color-mix(in oklch, var(--primary) 55%, var(--border));
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-chip:hover {
+  border-color: var(--primary);
+}
+.board-chip-fixed {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* 章节地图方块：分类和名字在方块上方，方块里是开头两句 */
+.map-card-head {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 8px);
+  left: 2px;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.map-card-kind {
+  flex: none;
+  color: oklch(0.64 0.12 185);
+  font-weight: 600;
+}
+.map-card-place {
+  flex: none;
+  color: var(--primary);
+  font-size: 11px;
+}
+.map-card-title {
+  overflow: hidden;
+  color: var(--foreground);
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.map-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 36px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.section-kind {
+  flex: none;
+  font-weight: 600;
+  color: oklch(0.64 0.12 185);
+}
+
+.chapter-node-activity .map-card-kind {
+  color: oklch(0.7 0.13 75);
+}

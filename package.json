@@ -1,0 +1,48 @@
+{
+  "name": "narrative-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "互动叙事游戏制作框架（暂名：叙事工坊）",
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.18",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --parallel typecheck && tsc --noEmit -p tests",
+    "lint": "eslint . && pnpm typecheck",
+    "verify": "pnpm lint && pnpm test",
+    "import:word-one": "node packages/importer-word-one/src/cli.ts",
+    "project:check": "node packages/project/src/check-cli.ts",
+    "project:sim": "node packages/project/src/sim-cli.ts",
+    "project:export": "node packages/exporter/src/cli.ts",
+    "build:player": "pnpm --filter @studio/player build",
+    "build:minigame": "pnpm --filter @studio/minigame-shell build",
+    "game-server:mock": "node packages/exporter/src/mock-game-server-cli.ts",
+    "editor": "node apps/server/src/main.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@studio/exporter": "workspace:*",
+    "@studio/importer-word-one": "workspace:*",
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*",
+    "@studio/project": "workspace:*",
+    "@studio/runtime": "workspace:*",
+    "@studio/server": "workspace:*",
+    "@studio/sim": "workspace:*",
+    "@types/node": "^22.16.0",
+    "eslint": "^9.30.0",
+    "fast-check": "^4.2.0",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.35.0",
+    "vitest": "^3.2.4",
+    "yaml": "^2.8.0",
+    "zod": "^3.25.76"
+  }
+}

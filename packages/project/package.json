@@ -1,0 +1,21 @@
+{
+  "name": "@studio/project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "工程文件夹读写与命令行工具",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./src/build.ts",
+    "./files": "./src/files.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*",
+    "@studio/sim": "workspace:*",
+    "yaml": "^2.8.0"
+  }
+}

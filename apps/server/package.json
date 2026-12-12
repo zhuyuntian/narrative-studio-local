@@ -1,0 +1,21 @@
+{
+  "name": "@studio/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "编辑器的本机服务：只读写工作区目录",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./src/contract.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/exporter": "workspace:*",
+    "@studio/kernel": "workspace:*",
+    "@studio/project": "workspace:*",
+    "@studio/runtime": "workspace:*",
+    "vite": "^7.3.0"
+  }
+}

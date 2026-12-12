@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+# 一致性测试从 word_one 提取的基准代码与内容
+.baseline/
+# 本地生成的工程与模拟报告（具体游戏不进本仓库）
+.work/
+sim-reports/

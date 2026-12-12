@@ -1,0 +1,19 @@
+{
+  "name": "@studio/exporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "多平台导出与打包引擎（内容包编译、素材策略、Web/桌面/小游戏目标适配）",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*",
+    "@studio/project": "workspace:*",
+    "@studio/runtime": "workspace:*"
+  }
+}

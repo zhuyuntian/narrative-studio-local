@@ -1,0 +1,16 @@
+{
+  "name": "@studio/kernel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "叙事内核：剧情图、变量与条件、效果、种子随机、动作记录与重放；纯函数",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@studio/importer-word-one",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "导入器：把 word_one 的 content/ 转成工程格式",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*",
+    "@studio/project": "workspace:*",
+    "yaml": "^2.8.0",
+    "zod": "^3.25.76"
+  }
+}

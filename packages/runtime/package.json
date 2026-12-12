@@ -1,0 +1,17 @@
+{
+  "name": "@studio/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "跨平台游戏运行时：会话、自动存档、旧存档兼容、跨周目档案与平台适配接口",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*"
+  }
+}

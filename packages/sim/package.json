@@ -1,0 +1,16 @@
+{
+  "name": "@studio/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "模拟器：无界面批量跑局",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*"
+  }
+}

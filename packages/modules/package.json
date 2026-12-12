@@ -1,0 +1,17 @@
+{
+  "name": "@studio/modules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "玩法模块：角色数值、关系阶段、唯一恋人、日历与日程、事件池调度、多结局结算",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "zod": "^3.25.76"
+  }
+}

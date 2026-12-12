@@ -1,0 +1,19 @@
+{
+  "name": "@studio/minigame-shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "微信/抖音原生小游戏运行壳（无 DOM Canvas 2D 渲染 + wx/tt 原生音视频与存档适配）",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/kernel": "workspace:*",
+    "@studio/modules": "workspace:*",
+    "@studio/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}
